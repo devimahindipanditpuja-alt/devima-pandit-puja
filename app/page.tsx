@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -262,7 +262,7 @@ export default function Home() {
                 <h2 className="text-3xl font-bold text-white mb-1">Pandit Pradeep Shastri</h2>
                 <p className="text-orange-400 font-semibold mb-4 text-lg">Shastri, Balanand Ashram, Deoghar</p>
                 <p className="text-amber-100/90 leading-relaxed mb-6">
-                  With over two decades of dedicated mastery in Vedic scriptures, rituals, and astrological sciences, Pandit Pradeep Shastri provides authentic North Indian spiritual guidance across Bengaluru. Having completed his formal Shastri education from the revered Balanand Ashram in Deoghar 20 years ago, he ensures every ceremonyâ€”from Griha Pravesh to Vivah Sanskarâ€”is executed with pure mantras, absolute precision, and traditional sanctity.
+                  With over two decades of dedicated mastery in Vedic scriptures, rituals, and astrological sciences, Pandit Pradeep Shastri provides authentic North Indian spiritual guidance across Bengaluru. Having completed his formal Shastri education from the revered Balanand Ashram in Deoghar 20 years ago, he ensures every ceremony\u2014from Griha Pravesh to Vivah Sanskar\u2014is executed with pure mantras, absolute precision, and traditional sanctity.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-amber-100 mb-6">
                   <div className="flex items-center bg-[#1a0800]/80 p-3 rounded-xl border border-orange-500/30">
