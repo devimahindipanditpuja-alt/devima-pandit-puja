@@ -114,9 +114,7 @@ export default function Home() {
         className="fixed inset-0 pointer-events-none flex flex-wrap content-around justify-around opacity-[0.06] select-none z-0 overflow-hidden text-orange-400 text-2xl font-bold"
       >
         {[...Array(30)].map((_, i) => (
-          <span key={i} className="m-8 transform rotate-12">
-            \u092E\u093E\u0901
-          </span>
+          <span key={i} className="m-8 transform rotate-12">{"\u092E\u093E\u0901"}</span>
         ))}
       </div>
 
