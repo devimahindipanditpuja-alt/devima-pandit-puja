@@ -87,7 +87,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#1a0800] via-[#240c02] to-[#140600] text-amber-50 relative overflow-x-hidden font-sans selection:bg-amber-500 selection:text-black">
-      {/* FIXED FLOATING BUTTONS (Left: Phone, Right: WhatsApp) */}
       <div className="fixed bottom-6 left-6 z-50">
         <a
           href="tel:9187582633"
@@ -110,19 +109,17 @@ export default function Home() {
         </a>
       </div>
 
-      {/* BACKGROUND STABLE WATERMARK "à¤®à¤¾à¤" */}
       <div
         aria-hidden="true"
         className="fixed inset-0 pointer-events-none flex flex-wrap content-around justify-around opacity-[0.06] select-none z-0 overflow-hidden text-orange-400 text-2xl font-bold"
       >
         {[...Array(30)].map((_, i) => (
           <span key={i} className="m-8 transform rotate-12">
-            à¤®à¤¾à¤
+            \u092E\u093E\u0901
           </span>
         ))}
       </div>
 
-      {/* TOP HEADER BAR */}
       <header className="bg-[#2b0f04]/95 border-b border-orange-500/30 sticky top-0 z-40 backdrop-blur-md shadow-lg">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center text-sm gap-2">
           <div className="flex items-center space-x-4">
@@ -184,13 +181,11 @@ export default function Home() {
       </header>
 
       <main>
-        {/* HERO SECTION WITH LOGO EMBLEM */}
         <section className="relative z-10 py-16 md:py-24 px-4 bg-gradient-to-b from-[#381203] via-[#240c02] to-[#1a0800] border-b border-orange-500/25">
           <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            {/* Left Column: Text & CTA Buttons */}
             <div className="text-center md:text-left">
               <span className="inline-block bg-orange-500/20 text-orange-300 border border-orange-400/40 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 tracking-wide shadow-sm">
-                âœ¨ Best North Indian Hindi Pandit in Bengaluru âœ¨
+                {"\u2728"} Best North Indian Hindi Pandit in Bengaluru {"\u2728"}
               </span>
               <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-white drop-shadow-md leading-tight">
                 Devi Ma Hindi Pandit Puja{" "}
@@ -217,7 +212,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Column: Circular Emblem Logo */}
             <div className="flex justify-center items-center relative">
               <div className="absolute w-72 h-72 md:w-96 md:h-96 bg-orange-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -238,7 +232,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PANDIT PROFILE SECTION */}
         <section id="profile" className="relative z-10 py-16 px-4 max-w-6xl mx-auto">
           <div className="bg-[#2b0f04]/95 border border-orange-500/40 rounded-3xl p-8 md:p-12 shadow-2xl backdrop-blur-md">
             <div className="grid md:grid-cols-3 gap-8 items-center">
@@ -315,11 +308,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SERVICE LOCATIONS SECTION (CONNECTED WITH DYNAMIC LINKS) */}
         <section id="locations" className="relative z-10 py-16 px-4 bg-gradient-to-b from-[#240c02]/80 to-[#1a0800] border-y border-orange-500/25">
           <div className="max-w-6xl mx-auto text-center">
             <span className="text-amber-400 font-semibold tracking-wider uppercase text-sm bg-orange-500/15 px-4 py-1 rounded-full border border-orange-400/30">
-              ðŸ“ Service Coverage Across Bengaluru
+              {"\uD83D\uDCCD"} Service Coverage Across Bengaluru
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-white mt-4 mb-3">
               Hindi Pandit Services in All Major Areas of Bengaluru
@@ -335,7 +327,7 @@ export default function Home() {
                   href={`/${loc.slug}`}
                   className="bg-[#2b0f04] hover:bg-orange-900/60 border border-orange-500/35 hover:border-amber-400 rounded-xl p-3.5 transition-all duration-300 flex items-center justify-center gap-2 shadow-md group"
                 >
-                  <span className="text-orange-400 text-base group-hover:scale-110 transition">ðŸ“</span>
+                  <span className="text-orange-400 text-base group-hover:scale-110 transition">{"\uD83D\uDCCD"}</span>
                   <span className="text-amber-50 font-medium text-xs md:text-sm">
                     Pandit in {loc.name}
                   </span>
@@ -345,7 +337,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PUJA GALLERY SECTION */}
         <section className="relative z-10 py-16 px-4 max-w-6xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">Glimpse of Performed Rituals</h2>
           <p className="text-amber-200/80 max-w-xl mx-auto mb-10">Moments of divine devotion and sacred Vedic ceremonies conducted across Bengaluru.</p>
@@ -422,7 +413,6 @@ export default function Home() {
           )}
         </section>
 
-        {/* PUJA SERVICES LIST */}
         <section id="pujas" className="relative z-10 py-16 px-4 max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <span className="text-orange-400 font-semibold text-sm uppercase tracking-wider">Comprehensive Vedic Catalog</span>
@@ -500,7 +490,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* DIRECT BOOKING FORM SECTION */}
         <section id="booking-form" className="relative z-10 py-16 px-4 max-w-3xl mx-auto">
           <div className="bg-[#2b0f04]/95 border border-orange-400/45 rounded-3xl p-8 md:p-12 shadow-2xl backdrop-blur-md">
             <div className="text-center mb-8">
@@ -617,7 +606,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* FAQ SECTION */}
         <section className="relative z-10 py-16 px-4 max-w-4xl mx-auto border-t border-orange-500/25">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white mb-3">Frequently Asked Questions</h2>
@@ -650,7 +638,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PRIVACY POLICY & TERMS SUMMARY */}
         <section className="relative z-10 py-12 px-4 max-w-4xl mx-auto border-t border-orange-500/25 text-amber-200/75 text-xs">
           <h3 className="text-orange-300 font-bold text-sm mb-2">Privacy Policy & Terms of Service</h3>
           <p className="leading-relaxed mb-4">
@@ -659,7 +646,6 @@ export default function Home() {
         </section>
       </main>
 
-      {/* FOOTER */}
       <footer className="relative z-10 bg-[#120400] border-t border-orange-500/30 py-10 px-4 text-center">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-amber-200/80">
           <div className="text-center md:text-left">
@@ -706,4 +692,3 @@ export default function Home() {
     </div>
   );
 }
-
