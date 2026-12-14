@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -110,14 +110,14 @@ export default function Home() {
         </a>
       </div>
 
-      {/* BACKGROUND STABLE WATERMARK "माँ" */}
+      {/* BACKGROUND STABLE WATERMARK "à¤®à¤¾à¤" */}
       <div
         aria-hidden="true"
         className="fixed inset-0 pointer-events-none flex flex-wrap content-around justify-around opacity-[0.06] select-none z-0 overflow-hidden text-orange-400 text-2xl font-bold"
       >
         {[...Array(30)].map((_, i) => (
           <span key={i} className="m-8 transform rotate-12">
-            माँ
+            à¤®à¤¾à¤
           </span>
         ))}
       </div>
@@ -190,7 +190,7 @@ export default function Home() {
             {/* Left Column: Text & CTA Buttons */}
             <div className="text-center md:text-left">
               <span className="inline-block bg-orange-500/20 text-orange-300 border border-orange-400/40 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 tracking-wide shadow-sm">
-                ✨ Best North Indian Hindi Pandit in Bengaluru ✨
+                âœ¨ Best North Indian Hindi Pandit in Bengaluru âœ¨
               </span>
               <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-white drop-shadow-md leading-tight">
                 Devi Ma Hindi Pandit Puja{" "}
@@ -224,7 +224,7 @@ export default function Home() {
               <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full p-2 bg-gradient-to-tr from-amber-500 via-orange-500 to-yellow-300 shadow-2xl transform hover:scale-105 transition duration-500">
                 <div className="w-full h-full rounded-full overflow-hidden bg-[#1a0800] border-4 border-[#2b0f04] flex items-center justify-center">
                   <img
-                    src="/logo-emblem/Devotional Durga Pandit Puja Emblem.png"
+                    src="/logo-emblem/Devotional Durga Pandit Puja Emblem.jpg"
                     alt="Devi Ma Hindi Pandit Puja Emblem"
                     width={400}
                     height={400}
@@ -245,7 +245,7 @@ export default function Home() {
               <div className="text-center md:text-left">
                 <div className="w-48 h-60 mx-auto md:mx-0 rounded-2xl bg-gradient-to-tr from-amber-500 via-orange-500 to-yellow-300 p-1 shadow-xl overflow-hidden flex items-center justify-center bg-[#1a0800]">
                   <img
-                    src="/pandit/pandit.png"
+                    src="/pandit/pandit.jpg"
                     alt="Pandit Pradeep Shastri - Hindi Pandit in Bengaluru"
                     width={192}
                     height={240}
@@ -262,7 +262,7 @@ export default function Home() {
                 <h2 className="text-3xl font-bold text-white mb-1">Pandit Pradeep Shastri</h2>
                 <p className="text-orange-400 font-semibold mb-4 text-lg">Shastri, Balanand Ashram, Deoghar</p>
                 <p className="text-amber-100/90 leading-relaxed mb-6">
-                  With over two decades of dedicated mastery in Vedic scriptures, rituals, and astrological sciences, Pandit Pradeep Shastri provides authentic North Indian spiritual guidance across Bengaluru. Having completed his formal Shastri education from the revered Balanand Ashram in Deoghar 20 years ago, he ensures every ceremony—from Griha Pravesh to Vivah Sanskar—is executed with pure mantras, absolute precision, and traditional sanctity.
+                  With over two decades of dedicated mastery in Vedic scriptures, rituals, and astrological sciences, Pandit Pradeep Shastri provides authentic North Indian spiritual guidance across Bengaluru. Having completed his formal Shastri education from the revered Balanand Ashram in Deoghar 20 years ago, he ensures every ceremonyâ€”from Griha Pravesh to Vivah Sanskarâ€”is executed with pure mantras, absolute precision, and traditional sanctity.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-amber-100 mb-6">
                   <div className="flex items-center bg-[#1a0800]/80 p-3 rounded-xl border border-orange-500/30">
@@ -319,7 +319,7 @@ export default function Home() {
         <section id="locations" className="relative z-10 py-16 px-4 bg-gradient-to-b from-[#240c02]/80 to-[#1a0800] border-y border-orange-500/25">
           <div className="max-w-6xl mx-auto text-center">
             <span className="text-amber-400 font-semibold tracking-wider uppercase text-sm bg-orange-500/15 px-4 py-1 rounded-full border border-orange-400/30">
-              📍 Service Coverage Across Bengaluru
+              ðŸ“ Service Coverage Across Bengaluru
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-white mt-4 mb-3">
               Hindi Pandit Services in All Major Areas of Bengaluru
@@ -335,7 +335,7 @@ export default function Home() {
                   href={`/${loc.slug}`}
                   className="bg-[#2b0f04] hover:bg-orange-900/60 border border-orange-500/35 hover:border-amber-400 rounded-xl p-3.5 transition-all duration-300 flex items-center justify-center gap-2 shadow-md group"
                 >
-                  <span className="text-orange-400 text-base group-hover:scale-110 transition">📍</span>
+                  <span className="text-orange-400 text-base group-hover:scale-110 transition">ðŸ“</span>
                   <span className="text-amber-50 font-medium text-xs md:text-sm">
                     Pandit in {loc.name}
                   </span>
