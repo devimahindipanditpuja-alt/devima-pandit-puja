@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -51,6 +51,7 @@ export default function Home() {
   });
 
   const [formStatus, setFormStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [showAllGallery, setShowAllGallery] = useState(false);
   const [showAllPujas, setShowAllPujas] = useState(false);
   const [currentSlide, setSlide] = useState(0);
@@ -69,11 +70,47 @@ export default function Home() {
     setExpandedDesc((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const handleMainFormSubmit = (e: React.FormEvent) => {
+  const handleMainFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoLink = `mailto:devimahindipanditpuja@gmail.com?subject=Puja Booking: ${formData.selectedPuja}&body=Name: ${formData.name}%0D%0APhone: ${formData.phone}%0D%0ADate: ${formData.date}%0D%0ALocation: ${formData.location}%0D%0APuja: ${formData.selectedPuja}%0D%0AMessage: ${formData.message}`;
-    window.location.href = mailtoLink;
-    setFormStatus("Opening your email client to send booking details...");
+    setIsSubmitting(true);
+    setFormStatus("Sending booking details to devimahindipanditpuja@gmail.com...");
+
+    const mailtoLink = `mailto:devimahindipanditpuja@gmail.com?subject=Puja Booking: ${encodeURIComponent(
+      formData.selectedPuja
+    )}&body=${encodeURIComponent(
+      `Name: ${formData.name}\nPhone: ${formData.phone}\nDate: ${formData.date}\nLocation: ${formData.location}\nPuja: ${formData.selectedPuja}\nMessage: ${formData.message}`
+    )}`;
+
+    try {
+      const res = await fetch("/api/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          toEmail: "devimahindipanditpuja@gmail.com",
+        }),
+      });
+
+      if (res.ok) {
+        setFormStatus("Booking details sent to devimahindipanditpuja@gmail.com.");
+        setFormData({
+          name: "",
+          phone: "",
+          date: "",
+          location: "",
+          selectedPuja: pujaServices[0]?.title || "Griha Pravesh Puja",
+          message: "",
+        });
+      } else {
+        window.location.href = mailtoLink;
+        setFormStatus("Opening your email client to send booking details...");
+      }
+    } catch {
+      window.location.href = mailtoLink;
+      setFormStatus("Opening your email client to send booking details...");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleWhatsAppBooking = (pujaTitle: string) => {
@@ -89,7 +126,7 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-b from-[#1a0800] via-[#240c02] to-[#140600] text-amber-50 relative overflow-x-hidden font-sans selection:bg-amber-500 selection:text-black">
       <div className="fixed bottom-6 left-6 z-50">
         <a
-          href="tel:9187582633"
+          href="tel:+919187582633"
           aria-label="Call Pandit Pradeep Shastri"
           className="flex items-center justify-center w-14 h-14 bg-gradient-to-tr from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black rounded-full shadow-2xl transition transform hover:scale-110 border-2 border-amber-200/50"
         >
@@ -107,15 +144,6 @@ export default function Home() {
         >
           <MessageCircle className="w-7 h-7" />
         </a>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none flex flex-wrap content-around justify-around opacity-[0.06] select-none z-0 overflow-hidden text-orange-400 text-2xl font-bold"
-      >
-        {[...Array(30)].map((_, i) => (
-          <span key={i} className="m-8 transform rotate-12">{"\u092E\u093E\u0901"}</span>
-        ))}
       </div>
 
       <header className="bg-[#2b0f04]/95 border-b border-orange-500/30 sticky top-0 z-40 backdrop-blur-md shadow-lg">
@@ -161,7 +189,7 @@ export default function Home() {
             </div>
 
             <a
-              href="tel:9187582633"
+              href="tel:+919187582633"
               className="flex items-center text-black bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 hover:opacity-90 px-3.5 py-1.5 rounded-full font-extrabold transition shadow"
             >
               <Phone className="w-3.5 h-3.5 mr-1.5" /> 9187582633
@@ -596,9 +624,10 @@ export default function Home() {
               </div>
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-400 hover:opacity-90 text-black font-extrabold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center text-base"
+                disabled={isSubmitting}
+                className="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-400 hover:opacity-90 disabled:opacity-60 text-black font-extrabold py-3.5 rounded-xl shadow-lg transition flex items-center justify-center text-base"
               >
-                <Send className="w-5 h-5 mr-2" /> Send Booking Details to Email
+                <Send className="w-5 h-5 mr-2" /> {isSubmitting ? "Sending..." : "Send Booking Details to Email"}
               </button>
             </form>
           </div>
