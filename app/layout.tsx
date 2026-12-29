@@ -5,7 +5,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 const SITE_URL = "https://devimahindipanditpuja.com";
-const EMBLEM_PATH = "/logo-emblem/devi-ma-emblem.png";
+const EMBLEM_PATH = "/logo-emblem/devi-ma-emblem.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
