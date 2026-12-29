@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Calendar, CheckCircle2, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { PujaItem } from "../data/pujas";
+import { trackBookingConversion } from "./GoogleTag";
 
 const PHONE = "+919187582633";
 const PHONE_DISPLAY = "+91 9187582633";
@@ -52,6 +53,7 @@ export default function ServiceBookingPage({
         return;
       }
 
+      trackBookingConversion();
       setStatus({
         type: "ok",
         text: "Booking request sent. Pandit Pradeep Shastri's team will contact you shortly.",
