@@ -23,6 +23,9 @@ const GALLERY_COUNT = 12;
 const PHONE = "+919187582633";
 const PHONE_DISPLAY = "+91 9187582633";
 const WHATSAPP_URL = "https://wa.me/919187582633";
+const GENERAL_WHATSAPP_URL = `${WHATSAPP_URL}?text=${encodeURIComponent(
+  "Namaste Pandit Pradeep Shastri Ji, I want to book a Hindi Pandit in Bengaluru. Please share muhurat, samagri, and dakshina details."
+)}`;
 const CONTACT_EMAIL = "devimahindipanditpuja@gmail.com";
 
 const SOCIAL_LINKS = [
@@ -119,31 +122,25 @@ export default function Home() {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const buildWhatsAppMessage = (pujaTitle?: string) => {
-    const puja = pujaTitle || formData.selectedPuja;
-    const hasDetails = Boolean(formData.name || formData.date || formData.location);
+  const buildPujaWhatsAppMessage = (pujaTitle: string) => {
+    const puja = pujaTitle.trim();
+    const name = formData.name.trim();
+    const location = formData.location.trim();
+    const date = formData.date.trim();
 
-    if (!hasDetails) {
-      if (pujaTitle) {
-        return `Hello Pandit Pradeep Shastri Ji, I would like to book ${pujaTitle} in Bengaluru. Please share available dates, samagri, and dakshina details.`;
-      }
-      return "Hello Pandit Pradeep Shastri Ji, I would like to book a puja in Bengaluru. Please share details about available dates, samagri, and dakshina.";
-    }
+    const lines = [
+      `Namaste Pandit Pradeep Shastri Ji, I want to book ${puja} in Bengaluru.`,
+      location ? `Area: ${location}, Bengaluru` : "Area: Bengaluru",
+      date ? `Date: ${date}` : null,
+      name ? `Name: ${name}` : null,
+      "Please share muhurat, samagri, and dakshina details.",
+    ].filter(Boolean);
 
-    const parts = [
-      `Hello Pandit Pradeep Shastri Ji, I would like to book ${puja}`,
-      formData.location ? `in ${formData.location}, Bengaluru` : "in Bengaluru",
-      formData.date ? `on ${formData.date}` : "",
-    ]
-      .filter(Boolean)
-      .join(" ");
-
-    const nameLine = formData.name ? ` My name is ${formData.name}.` : "";
-    return `${parts}.${nameLine} Please confirm availability.`;
+    return lines.join("\n");
   };
 
-  const buildWhatsAppUrl = (pujaTitle?: string) =>
-    `${WHATSAPP_URL}?text=${encodeURIComponent(buildWhatsAppMessage(pujaTitle))}`;
+  const buildPujaWhatsAppUrl = (pujaTitle: string) =>
+    `${WHATSAPP_URL}?text=${encodeURIComponent(buildPujaWhatsAppMessage(pujaTitle))}`;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -183,7 +180,7 @@ export default function Home() {
   };
 
   const openWhatsApp = (pujaTitle: string) => {
-    window.open(buildWhatsAppUrl(pujaTitle), "_blank", "noopener,noreferrer");
+    window.open(buildPujaWhatsAppUrl(pujaTitle), "_blank", "noopener,noreferrer");
   };
 
   const prevSlide = (slide - 1 + GALLERY_COUNT) % GALLERY_COUNT;
@@ -201,7 +198,7 @@ export default function Home() {
       </a>
 
       <a
-        href={buildWhatsAppUrl()}
+        href={GENERAL_WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp with Pandit Ji"
@@ -244,7 +241,7 @@ export default function Home() {
               <Phone className="w-3.5 h-3.5 mr-1.5 shrink-0" /> {PHONE_DISPLAY}
             </a>
             <a
-              href={buildWhatsAppUrl()}
+              href={GENERAL_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center whitespace-nowrap text-white bg-emerald-600 hover:bg-emerald-500 px-3.5 py-1.5 rounded-full font-bold transition shadow"
