@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { pujaServices, PujaItem } from "../data/pujas";
 import { bengaluruLocations } from "../data/locations";
+import { trackBookingConversion } from "../components/GoogleTag";
 
 const GALLERY_COUNT = 12;
 const PHONE = "+919187582633";
@@ -118,6 +119,32 @@ export default function Home() {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const buildWhatsAppMessage = (pujaTitle?: string) => {
+    const puja = pujaTitle || formData.selectedPuja;
+    const hasDetails = Boolean(formData.name || formData.date || formData.location);
+
+    if (!hasDetails) {
+      if (pujaTitle) {
+        return `Hello Pandit Pradeep Shastri Ji, I would like to book ${pujaTitle} in Bengaluru. Please share available dates, samagri, and dakshina details.`;
+      }
+      return "Hello Pandit Pradeep Shastri Ji, I would like to book a puja in Bengaluru. Please share details about available dates, samagri, and dakshina.";
+    }
+
+    const parts = [
+      `Hello Pandit Pradeep Shastri Ji, I would like to book ${puja}`,
+      formData.location ? `in ${formData.location}, Bengaluru` : "in Bengaluru",
+      formData.date ? `on ${formData.date}` : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    const nameLine = formData.name ? ` My name is ${formData.name}.` : "";
+    return `${parts}.${nameLine} Please confirm availability.`;
+  };
+
+  const buildWhatsAppUrl = (pujaTitle?: string) =>
+    `${WHATSAPP_URL}?text=${encodeURIComponent(buildWhatsAppMessage(pujaTitle))}`;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
@@ -139,6 +166,7 @@ export default function Home() {
         return;
       }
 
+      trackBookingConversion();
       setStatus({
         type: "ok",
         text: "Booking request sent. Pandit Pradeep Shastri's team will reach out shortly.",
@@ -155,8 +183,7 @@ export default function Home() {
   };
 
   const openWhatsApp = (pujaTitle: string) => {
-    const text = `Hello Pandit Pradeep Shastri Ji, I want to book "${pujaTitle}" in Bengaluru.`;
-    window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    window.open(buildWhatsAppUrl(pujaTitle), "_blank", "noopener,noreferrer");
   };
 
   const prevSlide = (slide - 1 + GALLERY_COUNT) % GALLERY_COUNT;
@@ -174,7 +201,7 @@ export default function Home() {
       </a>
 
       <a
-        href={WHATSAPP_URL}
+        href={buildWhatsAppUrl()}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp with Pandit Ji"
@@ -217,7 +244,7 @@ export default function Home() {
               <Phone className="w-3.5 h-3.5 mr-1.5 shrink-0" /> {PHONE_DISPLAY}
             </a>
             <a
-              href={WHATSAPP_URL}
+              href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center whitespace-nowrap text-white bg-emerald-600 hover:bg-emerald-500 px-3.5 py-1.5 rounded-full font-bold transition shadow"
