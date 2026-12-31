@@ -222,7 +222,7 @@ export default function Home() {
           </div>
 
           <div className="flex items-center space-x-3">
-            <div className="hidden sm:flex items-center space-x-2 mr-2">
+            <div className="hidden sm:flex items-center space-x-2 mr-1">
               {SOCIAL_LINKS.map((item) => (
                 <a
                   key={item.name}
@@ -237,20 +237,9 @@ export default function Home() {
               ))}
             </div>
 
-            <a
-              href={`tel:${PHONE}`}
-              className={`flex items-center whitespace-nowrap text-white bg-gradient-to-r from-[#5a2009] to-[#8a3610] px-3.5 py-1.5 rounded-full font-extrabold shadow ${BTN_EFFECT}`}
-            >
-              <Phone className="w-3.5 h-3.5 mr-1.5 shrink-0" /> {PHONE_DISPLAY}
-            </a>
-            <a
-              href={GENERAL_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`flex items-center whitespace-nowrap text-white bg-emerald-600 hover:bg-emerald-500 px-3.5 py-1.5 rounded-full font-bold shadow ${WA_BTN_EFFECT}`}
-            >
-              <MessageCircle className="w-3.5 h-3.5 mr-1.5 shrink-0" /> WhatsApp
-            </a>
+            <span className="whitespace-nowrap text-[#5a2009] bg-[#fdece2] border border-orange-300/80 px-3.5 py-1.5 rounded-full font-semibold text-xs sm:text-sm">
+              Hindi &amp; Sanskrit Vidhi &bull; On-Time Arrival &bull; All Bengaluru
+            </span>
           </div>
         </div>
       </header>
