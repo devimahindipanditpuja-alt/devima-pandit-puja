@@ -208,7 +208,7 @@ export default function Home() {
   return (
     <div
       style={{ backgroundColor: "#fdece2", color: "#2b0f04" }}
-      className="min-h-screen bg-[#fdece2] text-[#2b0f04] relative overflow-x-hidden font-sans selection:bg-amber-500 selection:text-black pb-28"
+      className="min-h-screen bg-[#fdece2] text-[#2b0f04] relative overflow-x-hidden font-sans selection:bg-amber-500 selection:text-black pb-40"
     >
       <header className="bg-[#fff7f2]/95 border-b border-orange-300/70 sticky top-0 z-40 backdrop-blur-md shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center text-sm gap-2">
@@ -702,7 +702,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="relative z-10 bg-[#2b0f04] border-t border-orange-900/40 py-10 px-4 pb-32 text-center text-amber-100">
+      <footer className="relative z-10 bg-[#2b0f04] border-t border-orange-900/40 py-10 px-4 pb-44 text-center text-amber-100">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-amber-100/85">
           <div className="text-center md:text-left">
             <p className="text-white font-bold text-lg mb-1">Devi Ma Hindi Pandit Puja</p>
@@ -732,10 +732,10 @@ export default function Home() {
       </footer>
 
       <div
-        style={{ bottom: "max(12px, env(safe-area-inset-bottom))", zIndex: 9999 }}
-        className="fixed left-3 right-3 pointer-events-none"
+        style={{ bottom: "calc(76px + env(safe-area-inset-bottom))", zIndex: 9999 }}
+        className="fixed left-3 right-3 md:bottom-4 pointer-events-none bg-transparent"
       >
-        <div className="max-w-xl mx-auto bg-[#2b0f04]/95 border border-orange-400/50 rounded-2xl p-2 shadow-[0_14px_35px_rgba(0,0,0,0.45)] backdrop-blur-md grid grid-cols-2 gap-2.5 pointer-events-auto">
+        <div className="max-w-xl mx-auto bg-[#2b0f04]/95 border border-orange-400/50 rounded-2xl p-2 shadow-[0_14px_35px_rgba(0,0,0,0.55)] backdrop-blur-md grid grid-cols-2 gap-2.5 pointer-events-auto">
           <a
             href={`tel:${PHONE}`}
             aria-label="Call Pandit Pradeep Shastri"
