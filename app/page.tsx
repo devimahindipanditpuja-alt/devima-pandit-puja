@@ -29,10 +29,10 @@ const GENERAL_WHATSAPP_URL = `${WHATSAPP_URL}?text=${encodeURIComponent(
 const CONTACT_EMAIL = "devimahindipanditpuja@gmail.com";
 
 const BTN_EFFECT =
-  "relative overflow-hidden transition-all duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:shadow-[0_10px_28px_-6px_rgba(251,146,60,0.55)] before:content-[''] before:absolute before:inset-0 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:bg-gradient-to-r before:from-transparent before:via-white/25 before:to-transparent";
+  "relative overflow-hidden transition-all duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:shadow-[0_10px_24px_-6px_rgba(180,83,9,0.45)] before:content-[''] before:absolute before:inset-0 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent";
 
 const WA_BTN_EFFECT =
-  "relative overflow-hidden transition-all duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:shadow-[0_10px_28px_-6px_rgba(16,185,129,0.6)] before:content-[''] before:absolute before:inset-0 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:bg-gradient-to-r before:from-transparent before:via-white/25 before:to-transparent";
+  "relative overflow-hidden transition-all duration-300 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] hover:shadow-[0_10px_24px_-6px_rgba(16,185,129,0.55)] before:content-[''] before:absolute before:inset-0 before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent";
 
 const SOCIAL_LINKS = [
   {
@@ -206,15 +206,18 @@ export default function Home() {
   const visiblePujas = showAllPujas ? ORDERED_PUJAS : ORDERED_PUJAS.slice(0, 2);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#1a0800] via-[#240c02] to-[#140600] text-amber-50 relative overflow-x-hidden font-sans selection:bg-amber-500 selection:text-black pb-24">
-      <header className="bg-[#2b0f04]/95 border-b border-orange-500/30 sticky top-0 z-40 backdrop-blur-md shadow-lg">
+    <div
+      style={{ backgroundColor: "#fdece2", color: "#2b0f04" }}
+      className="min-h-screen bg-[#fdece2] text-[#2b0f04] relative overflow-x-hidden font-sans selection:bg-amber-500 selection:text-black pb-28"
+    >
+      <header className="bg-[#fff7f2]/95 border-b border-orange-300/70 sticky top-0 z-40 backdrop-blur-md shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center text-sm gap-2">
           <div className="flex items-center space-x-4">
-            <span className="flex items-center text-amber-200 font-medium">
-              <MapPin className="w-4 h-4 mr-1 text-orange-400" /> Bengaluru, Karnataka
+            <span className="flex items-center text-[#3b1506] font-semibold">
+              <MapPin className="w-4 h-4 mr-1 text-orange-700" /> Bengaluru, Karnataka
             </span>
-            <span className="hidden md:flex items-center text-amber-200 font-medium">
-              <Clock className="w-4 h-4 mr-1 text-orange-400" /> 24x7 Vedic Services
+            <span className="hidden md:flex items-center text-[#5c250e] font-medium">
+              <Clock className="w-4 h-4 mr-1 text-orange-700" /> 24x7 Vedic Services
             </span>
           </div>
 
@@ -227,7 +230,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={item.name}
-                  className={`p-1.5 rounded-full bg-orange-950/80 text-amber-300 hover:text-white hover:bg-orange-700 border border-orange-500/30 ${BTN_EFFECT}`}
+                  className={`p-1.5 rounded-full bg-[#3b1506] text-amber-200 hover:text-white ${BTN_EFFECT}`}
                 >
                   <SocialIcon name={item.name} className="w-4 h-4" />
                 </a>
@@ -236,7 +239,7 @@ export default function Home() {
 
             <a
               href={`tel:${PHONE}`}
-              className={`flex items-center whitespace-nowrap text-black bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 hover:opacity-95 px-3.5 py-1.5 rounded-full font-extrabold shadow ${BTN_EFFECT}`}
+              className={`flex items-center whitespace-nowrap text-white bg-gradient-to-r from-[#5a2009] to-[#8a3610] px-3.5 py-1.5 rounded-full font-extrabold shadow ${BTN_EFFECT}`}
             >
               <Phone className="w-3.5 h-3.5 mr-1.5 shrink-0" /> {PHONE_DISPLAY}
             </a>
@@ -253,30 +256,30 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="relative z-10 py-16 md:py-24 px-4 bg-gradient-to-b from-[#381203] via-[#240c02] to-[#1a0800] border-b border-orange-500/25">
+        <section className="relative z-10 py-16 md:py-24 px-4 bg-gradient-to-b from-[#fff3ea] via-[#fde7da] to-[#fae0d1] border-b border-orange-300/60">
           <div className="max-w-4xl mx-auto text-center">
-            <span className="inline-block bg-orange-500/20 text-orange-300 border border-orange-400/40 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 tracking-wide shadow-sm">
+            <span className="inline-block bg-orange-200/80 text-[#6e290c] border border-orange-400/60 px-4 py-1.5 rounded-full text-sm font-semibold mb-6 tracking-wide shadow-sm">
               North Indian Hindi Pandit in Bengaluru
             </span>
-            <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-white drop-shadow-md leading-tight">
+            <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-[#1a0800] leading-tight">
               Devi Ma Hindi Pandit Puja{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-400 to-yellow-300">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#9a3412] via-[#c2410c] to-[#b45309]">
                 Services
               </span>
             </h1>
-            <p className="text-base md:text-lg text-amber-100/90 mb-8 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-[#4a1c08] mb-8 leading-relaxed max-w-2xl mx-auto">
               Book authentic Vedic rituals across Bengaluru with Pandit Pradeep Shastri — performed with traditional pronunciation, clear guidance, and care.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a
                 href="#pujas"
-                className={`bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500 hover:opacity-95 text-black font-extrabold px-8 py-3.5 rounded-xl shadow-lg ${BTN_EFFECT}`}
+                className={`bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-black font-extrabold px-8 py-3.5 rounded-xl shadow-lg ${BTN_EFFECT}`}
               >
                 Explore All Pujas
               </a>
               <a
                 href="#booking-form"
-                className={`bg-[#381203] hover:bg-[#4d1904] text-amber-300 border border-orange-400/50 font-bold px-8 py-3.5 rounded-xl shadow-lg ${BTN_EFFECT}`}
+                className={`bg-[#2b0f04] hover:bg-[#3d1607] text-amber-100 border border-[#2b0f04] font-bold px-8 py-3.5 rounded-xl shadow-lg ${BTN_EFFECT}`}
               >
                 Book Puja Online
               </a>
@@ -285,10 +288,10 @@ export default function Home() {
         </section>
 
         <section id="profile" className="relative z-10 py-16 px-4 max-w-6xl mx-auto">
-          <div className="bg-[#2b0f04]/95 border border-orange-500/40 rounded-3xl p-8 md:p-12 shadow-2xl backdrop-blur-md">
+          <div className="bg-[#fff8f3] border border-orange-300/80 rounded-3xl p-8 md:p-12 shadow-xl">
             <div className="grid md:grid-cols-3 gap-8 items-center">
               <div className="text-center md:text-left">
-                <div className="w-48 h-60 mx-auto md:mx-0 rounded-2xl bg-gradient-to-tr from-amber-500 via-orange-500 to-yellow-300 p-1 shadow-xl overflow-hidden flex items-center justify-center bg-[#1a0800]">
+                <div className="w-48 h-60 mx-auto md:mx-0 rounded-2xl bg-gradient-to-tr from-amber-500 via-orange-500 to-yellow-400 p-1 shadow-xl overflow-hidden flex items-center justify-center bg-[#fff3ea]">
                   <img
                     src="/pandit/pandit.jpg"
                     alt="Pandit Pradeep Shastri - Hindi Pandit in Bengaluru"
@@ -299,39 +302,39 @@ export default function Home() {
                     className="w-full h-full object-contain rounded-xl"
                   />
                 </div>
-                <div className="mt-4 inline-flex items-center bg-orange-500/20 text-amber-300 border border-orange-500/40 px-3.5 py-1.5 rounded-lg text-xs font-bold">
-                  <Award className="w-4 h-4 mr-1.5 text-orange-400" /> 20+ Years Vedic Experience
+                <div className="mt-4 inline-flex items-center bg-orange-100 text-[#7c2d12] border border-orange-300 px-3.5 py-1.5 rounded-lg text-xs font-bold">
+                  <Award className="w-4 h-4 mr-1.5 text-orange-700" /> 20+ Years Vedic Experience
                 </div>
               </div>
 
               <div className="md:col-span-2">
-                <h2 className="text-3xl font-bold text-white mb-1">Pandit Pradeep Shastri</h2>
-                <p className="text-orange-400 font-semibold mb-4 text-lg">Shastri, Balanand Ashram, Deoghar</p>
-                <p className="text-amber-100/90 leading-relaxed mb-6">
+                <h2 className="text-3xl font-bold text-[#1a0800] mb-1">Pandit Pradeep Shastri</h2>
+                <p className="text-[#b45309] font-semibold mb-4 text-lg">Shastri, Balanand Ashram, Deoghar</p>
+                <p className="text-[#4a1c08] leading-relaxed mb-6">
                   Trained at Balanand Ashram in Deoghar, Pandit Pradeep Shastri has spent over 20 years conducting North Indian Vedic rituals across Bengaluru — from housewarmings and katha to weddings and last rites.
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-amber-100 mb-6">
-                  <div className="flex items-center bg-[#1a0800]/80 p-3 rounded-xl border border-orange-500/30">
-                    <BookOpen className="w-5 h-5 text-orange-400 mr-3 shrink-0" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-[#2b0f04] mb-6">
+                  <div className="flex items-center bg-[#fdece2] p-3 rounded-xl border border-orange-300/70">
+                    <BookOpen className="w-5 h-5 text-orange-700 mr-3 shrink-0" />
                     <span>Education: Shastri (Balanand Ashram, Deoghar)</span>
                   </div>
-                  <div className="flex items-center bg-[#1a0800]/80 p-3 rounded-xl border border-orange-500/30">
-                    <Clock className="w-5 h-5 text-orange-400 mr-3 shrink-0" />
+                  <div className="flex items-center bg-[#fdece2] p-3 rounded-xl border border-orange-300/70">
+                    <Clock className="w-5 h-5 text-orange-700 mr-3 shrink-0" />
                     <span>Experience: 20+ Years in Bengaluru</span>
                   </div>
-                  <div className="flex items-center bg-[#1a0800]/80 p-3 rounded-xl border border-orange-500/30">
-                    <Phone className="w-5 h-5 text-orange-400 mr-3 shrink-0" />
+                  <div className="flex items-center bg-[#fdece2] p-3 rounded-xl border border-orange-300/70">
+                    <Phone className="w-5 h-5 text-orange-700 mr-3 shrink-0" />
                     <span>Direct Contact: {PHONE_DISPLAY}</span>
                   </div>
-                  <div className="flex items-center bg-[#1a0800]/80 p-3 rounded-xl border border-orange-500/30">
-                    <Mail className="w-5 h-5 text-orange-400 mr-3 shrink-0" />
+                  <div className="flex items-center bg-[#fdece2] p-3 rounded-xl border border-orange-300/70">
+                    <Mail className="w-5 h-5 text-orange-700 mr-3 shrink-0" />
                     <span>Email: {CONTACT_EMAIL}</span>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-amber-300 mr-1">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#6e290c] mr-1">
                     Connect with Pandit Ji:
                   </span>
                   {SOCIAL_LINKS.map((item) => (
@@ -342,7 +345,7 @@ export default function Home() {
                       rel="noopener noreferrer"
                       className={`inline-flex items-center gap-2 ${
                         item.name === "Instagram" ? `bg-gradient-to-r ${item.className}` : item.className
-                      } hover:opacity-95 text-white text-xs font-bold px-4 py-2 rounded-full shadow ${BTN_EFFECT}`}
+                      } text-white text-xs font-bold px-4 py-2 rounded-full shadow ${BTN_EFFECT}`}
                     >
                       <SocialIcon name={item.name} className="w-4 h-4" /> {item.name}
                     </a>
@@ -355,16 +358,16 @@ export default function Home() {
 
         <section
           id="locations"
-          className="relative z-10 py-16 px-4 bg-gradient-to-b from-[#240c02]/80 to-[#1a0800] border-y border-orange-500/25"
+          className="relative z-10 py-16 px-4 bg-[#fae3d4] border-y border-orange-300/70"
         >
           <div className="max-w-6xl mx-auto text-center">
-            <span className="text-amber-400 font-semibold tracking-wider uppercase text-sm bg-orange-500/15 px-4 py-1 rounded-full border border-orange-400/30">
+            <span className="text-[#7c2d12] font-semibold tracking-wider uppercase text-sm bg-orange-200/80 px-4 py-1 rounded-full border border-orange-400/60">
               Service Coverage Across Bengaluru
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mt-4 mb-3">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#1a0800] mt-4 mb-3">
               Hindi Pandit Services in All Major Areas of Bengaluru
             </h2>
-            <p className="text-amber-100/80 max-w-2xl mx-auto mb-10 text-sm md:text-base">
+            <p className="text-[#4a1c08] max-w-2xl mx-auto mb-10 text-sm md:text-base">
               Pick your locality to view local puja options and book doorstep service.
             </p>
 
@@ -373,7 +376,7 @@ export default function Home() {
                 <Link
                   key={loc.slug}
                   href={`/${loc.slug}`}
-                  className={`bg-[#2b0f04] hover:bg-orange-900/60 border border-orange-500/35 hover:border-amber-400 rounded-xl p-3.5 flex items-center justify-center gap-2 shadow-md group ${BTN_EFFECT}`}
+                  className={`bg-[#2b0f04] hover:bg-[#3e1607] border border-[#4a1c08] rounded-xl p-3.5 flex items-center justify-center gap-2 shadow-md group ${BTN_EFFECT}`}
                 >
                   <MapPin className="w-4 h-4 text-orange-400 shrink-0 group-hover:scale-110 transition" />
                   <span className="text-amber-50 font-medium text-xs md:text-sm">Pandit in {loc.name}</span>
@@ -384,15 +387,15 @@ export default function Home() {
         </section>
 
         <section className="relative z-10 py-16 px-4 max-w-6xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">Glimpse of Performed Rituals</h2>
-          <p className="text-amber-200/80 max-w-xl mx-auto mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#1a0800] mb-3">Glimpse of Performed Rituals</h2>
+          <p className="text-[#4a1c08] max-w-xl mx-auto mb-10">
             Vedic ceremonies conducted for families across Bengaluru.
           </p>
 
           {!showAllGallery ? (
             <div className="relative">
               <div className="flex justify-center items-center gap-3 md:gap-6 overflow-hidden py-4">
-                <div className="w-1/4 md:w-1/5 h-36 md:h-52 rounded-xl overflow-hidden opacity-60 transform scale-95 shadow-md border border-orange-500/30">
+                <div className="w-1/4 md:w-1/5 h-36 md:h-52 rounded-xl overflow-hidden opacity-65 transform scale-95 shadow-md border border-orange-300">
                   <img
                     src={`/gallery/${prevSlide + 1}.jpeg`}
                     alt="Previous puja ritual in Bengaluru"
@@ -401,7 +404,7 @@ export default function Home() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="w-1/2 md:w-2/5 h-48 md:h-72 rounded-2xl overflow-hidden shadow-2xl transform scale-105 z-10 border-2 border-orange-400">
+                <div className="w-1/2 md:w-2/5 h-48 md:h-72 rounded-2xl overflow-hidden shadow-2xl transform scale-105 z-10 border-2 border-orange-500">
                   <img
                     src={`/gallery/${slide + 1}.jpeg`}
                     alt="Puja ceremony highlight"
@@ -410,7 +413,7 @@ export default function Home() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="w-1/4 md:w-1/5 h-36 md:h-52 rounded-xl overflow-hidden opacity-60 transform scale-95 shadow-md border border-orange-500/30">
+                <div className="w-1/4 md:w-1/5 h-36 md:h-52 rounded-xl overflow-hidden opacity-65 transform scale-95 shadow-md border border-orange-300">
                   <img
                     src={`/gallery/${nextSlide + 1}.jpeg`}
                     alt="Next puja glimpse"
@@ -424,7 +427,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setShowAllGallery(true)}
-                className={`mt-8 bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-400 hover:opacity-95 text-black font-extrabold px-8 py-3 rounded-full shadow-lg inline-flex items-center text-sm md:text-base ${BTN_EFFECT}`}
+                className={`mt-8 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-black font-extrabold px-8 py-3 rounded-full shadow-lg inline-flex items-center text-sm md:text-base ${BTN_EFFECT}`}
               >
                 See all previous puja photo <ChevronDown className="w-4 h-4 ml-2" />
               </button>
@@ -437,7 +440,7 @@ export default function Home() {
                   return (
                     <div
                       key={num}
-                      className="relative overflow-hidden rounded-2xl border border-orange-500/35 bg-[#2b0f04] shadow-lg h-44"
+                      className="relative overflow-hidden rounded-2xl border border-orange-300 bg-[#fff8f3] shadow-lg h-44"
                     >
                       <img
                         src={`/gallery/${num}.jpeg`}
@@ -454,7 +457,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setShowAllGallery(false)}
-                className={`bg-[#381203] hover:bg-[#4d1904] text-amber-300 border border-orange-400/50 font-semibold px-8 py-3 rounded-full shadow-lg inline-flex items-center text-sm md:text-base ${BTN_EFFECT}`}
+                className={`bg-[#2b0f04] text-amber-100 border border-[#2b0f04] font-semibold px-8 py-3 rounded-full shadow-lg inline-flex items-center text-sm md:text-base ${BTN_EFFECT}`}
               >
                 Show Less <ChevronUp className="w-4 h-4 ml-2" />
               </button>
@@ -464,11 +467,11 @@ export default function Home() {
 
         <section id="pujas" className="relative z-10 py-16 px-4 max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <span className="text-orange-400 font-semibold text-sm uppercase tracking-wider">Vedic Services</span>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-white mt-1 mb-3">
+            <span className="text-[#9a3412] font-semibold text-sm uppercase tracking-wider">Vedic Services</span>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-[#1a0800] mt-1 mb-3">
               Sacred Puja Services in Bengaluru
             </h2>
-            <p className="text-amber-200/80 max-w-2xl mx-auto">
+            <p className="text-[#4a1c08] max-w-2xl mx-auto">
               North Indian Hindi pujas and sanskars conducted by Pandit Pradeep Shastri.
             </p>
           </div>
@@ -483,10 +486,10 @@ export default function Home() {
               return (
                 <article
                   key={puja.id}
-                  className="bg-[#2b0f04]/95 border border-orange-500/35 rounded-2xl p-6 flex flex-col justify-between shadow-xl hover:border-orange-400 hover:-translate-y-1 transition-all duration-300"
+                  className="bg-[#fff8f3] border border-orange-300/80 rounded-2xl p-6 flex flex-col justify-between shadow-xl hover:border-orange-500 hover:-translate-y-1 transition-all duration-300"
                 >
                   <div>
-                    <div className="h-44 rounded-xl bg-[#1a0800] border border-orange-500/25 mb-4 overflow-hidden">
+                    <div className="h-44 rounded-xl bg-[#fdece2] border border-orange-300/60 mb-4 overflow-hidden">
                       <img
                         src={puja.image}
                         alt={`${puja.title} in Bengaluru`}
@@ -495,20 +498,20 @@ export default function Home() {
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <h3 className="text-xl font-bold text-orange-300 mb-2">{puja.title}</h3>
-                    <p className={`text-amber-100/90 text-sm leading-relaxed ${expanded ? "" : "line-clamp-3"}`}>
+                    <h3 className="text-xl font-bold text-[#7c2d12] mb-2">{puja.title}</h3>
+                    <p className={`text-[#4a1c08] text-sm leading-relaxed ${expanded ? "" : "line-clamp-3"}`}>
                       {puja.description}
                     </p>
                     <button
                       type="button"
                       onClick={() => toggleDesc(puja.id)}
-                      className="text-orange-400 text-xs font-bold mt-2 hover:underline transition-transform duration-200 hover:translate-x-0.5"
+                      className="text-[#9a3412] text-xs font-bold mt-2 hover:underline transition-transform duration-200 hover:translate-x-0.5"
                     >
                       {expanded ? "See Less" : "See More..."}
                     </button>
                   </div>
 
-                  <div className="space-y-2 pt-4 border-t border-orange-500/25 mt-4">
+                  <div className="space-y-2 pt-4 border-t border-orange-200 mt-4">
                     <button
                       type="button"
                       onClick={() => openWhatsApp(puja.title)}
@@ -519,7 +522,7 @@ export default function Home() {
                     <a
                       href="#booking-form"
                       onClick={() => setFormData((prev) => ({ ...prev, selectedPuja: puja.title }))}
-                      className={`w-full flex items-center justify-center bg-orange-500/15 hover:bg-orange-500/25 text-amber-300 border border-orange-400/40 font-bold py-2.5 px-4 rounded-xl text-sm ${BTN_EFFECT}`}
+                      className={`w-full flex items-center justify-center bg-[#fdece2] hover:bg-orange-200/70 text-[#5a2009] border border-orange-400 font-bold py-2.5 px-4 rounded-xl text-sm ${BTN_EFFECT}`}
                     >
                       <Calendar className="w-4 h-4 mr-2" /> Book via Form
                     </a>
@@ -533,7 +536,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setShowAllPujas((prev) => !prev)}
-              className={`bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-400 hover:opacity-95 text-black font-extrabold px-8 py-3.5 rounded-full shadow-xl inline-flex items-center text-sm md:text-base ${BTN_EFFECT}`}
+              className={`bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-black font-extrabold px-8 py-3.5 rounded-full shadow-xl inline-flex items-center text-sm md:text-base ${BTN_EFFECT}`}
             >
               {showAllPujas ? (
                 <>
@@ -549,10 +552,10 @@ export default function Home() {
         </section>
 
         <section id="booking-form" className="relative z-10 py-16 px-4 max-w-3xl mx-auto">
-          <div className="bg-[#2b0f04]/95 border border-orange-400/45 rounded-3xl p-8 md:p-12 shadow-2xl backdrop-blur-md">
+          <div className="bg-[#fff8f3] border border-orange-300/90 rounded-3xl p-8 md:p-12 shadow-2xl">
             <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-white mb-2">Book Your Puja Online</h2>
-              <p className="text-orange-300 text-sm">
+              <h2 className="text-3xl font-bold text-[#1a0800] mb-2">Book Your Puja Online</h2>
+              <p className="text-[#7c2d12] text-sm">
                 Share your date and locality to request booking confirmation.
               </p>
             </div>
@@ -562,8 +565,8 @@ export default function Home() {
                 role="status"
                 className={`mb-6 p-4 rounded-xl text-sm text-center font-medium border ${
                   status.type === "ok"
-                    ? "bg-emerald-900/50 border-emerald-400 text-emerald-200"
-                    : "bg-red-950/60 border-red-400 text-red-200"
+                    ? "bg-emerald-100 border-emerald-500 text-emerald-900"
+                    : "bg-red-100 border-red-400 text-red-900"
                 }`}
               >
                 {status.text}
@@ -572,14 +575,14 @@ export default function Home() {
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label htmlFor="puja-select" className="block text-xs font-semibold text-amber-200 mb-1">
+                <label htmlFor="puja-select" className="block text-xs font-semibold text-[#4a1c08] mb-1">
                   Select Puja Service
                 </label>
                 <select
                   id="puja-select"
                   value={formData.selectedPuja}
                   onChange={(e) => setFormData((prev) => ({ ...prev, selectedPuja: e.target.value }))}
-                  className="w-full bg-[#1a0800] border border-orange-500/30 rounded-xl px-4 py-3 text-white text-sm focus:border-orange-400 outline-none"
+                  className="w-full bg-[#fdece2] border border-orange-300 rounded-xl px-4 py-3 text-[#1a0800] text-sm focus:border-orange-500 outline-none"
                 >
                   {ORDERED_PUJAS.map((p) => (
                     <option key={p.id} value={p.title}>
@@ -591,7 +594,7 @@ export default function Home() {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="min-w-0">
-                  <label htmlFor="user-name" className="block text-xs font-semibold text-amber-200 mb-1">
+                  <label htmlFor="user-name" className="block text-xs font-semibold text-[#4a1c08] mb-1">
                     Your Full Name
                   </label>
                   <input
@@ -601,11 +604,11 @@ export default function Home() {
                     placeholder="Enter your name"
                     value={formData.name}
                     onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-                    className="w-full min-w-0 box-border bg-[#1a0800] border border-orange-500/30 rounded-xl px-4 py-3 text-white text-sm focus:border-orange-400 outline-none"
+                    className="w-full min-w-0 box-border bg-[#fdece2] border border-orange-300 rounded-xl px-4 py-3 text-[#1a0800] text-sm focus:border-orange-500 outline-none"
                   />
                 </div>
                 <div className="min-w-0">
-                  <label htmlFor="user-phone" className="block text-xs font-semibold text-amber-200 mb-1">
+                  <label htmlFor="user-phone" className="block text-xs font-semibold text-[#4a1c08] mb-1">
                     Phone Number
                   </label>
                   <input
@@ -615,14 +618,14 @@ export default function Home() {
                     placeholder="Enter mobile number"
                     value={formData.phone}
                     onChange={(e) => setFormData((prev) => ({ ...prev, phone: e.target.value }))}
-                    className="w-full min-w-0 box-border bg-[#1a0800] border border-orange-500/30 rounded-xl px-4 py-3 text-white text-sm focus:border-orange-400 outline-none"
+                    className="w-full min-w-0 box-border bg-[#fdece2] border border-orange-300 rounded-xl px-4 py-3 text-[#1a0800] text-sm focus:border-orange-500 outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="min-w-0">
-                  <label htmlFor="puja-date" className="block text-xs font-semibold text-amber-200 mb-1">
+                  <label htmlFor="puja-date" className="block text-xs font-semibold text-[#4a1c08] mb-1">
                     Preferred Date
                   </label>
                   <input
@@ -631,11 +634,11 @@ export default function Home() {
                     required
                     value={formData.date}
                     onChange={(e) => setFormData((prev) => ({ ...prev, date: e.target.value }))}
-                    className="block w-full min-w-0 max-w-full box-border bg-[#1a0800] border border-orange-500/30 rounded-xl px-4 py-3 text-white text-sm focus:border-orange-400 outline-none [color-scheme:dark]"
+                    className="block w-full min-w-0 max-w-full box-border bg-[#fdece2] border border-orange-300 rounded-xl px-4 py-3 text-[#1a0800] text-sm focus:border-orange-500 outline-none"
                   />
                 </div>
                 <div className="min-w-0">
-                  <label htmlFor="puja-location" className="block text-xs font-semibold text-amber-200 mb-1">
+                  <label htmlFor="puja-location" className="block text-xs font-semibold text-[#4a1c08] mb-1">
                     Bengaluru Location / Address
                   </label>
                   <input
@@ -645,13 +648,13 @@ export default function Home() {
                     placeholder="e.g. Whitefield, Sarjapur, Electronic City"
                     value={formData.location}
                     onChange={(e) => setFormData((prev) => ({ ...prev, location: e.target.value }))}
-                    className="w-full min-w-0 box-border bg-[#1a0800] border border-orange-500/30 rounded-xl px-4 py-3 text-white text-sm focus:border-orange-400 outline-none"
+                    className="w-full min-w-0 box-border bg-[#fdece2] border border-orange-300 rounded-xl px-4 py-3 text-[#1a0800] text-sm focus:border-orange-500 outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="puja-msg" className="block text-xs font-semibold text-amber-200 mb-1">
+                <label htmlFor="puja-msg" className="block text-xs font-semibold text-[#4a1c08] mb-1">
                   Additional Message / Requirements
                 </label>
                 <textarea
@@ -660,14 +663,14 @@ export default function Home() {
                   placeholder="Muhurat preference, samagri notes, or family tradition..."
                   value={formData.message}
                   onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
-                  className="w-full bg-[#1a0800] border border-orange-500/30 rounded-xl px-4 py-3 text-white text-sm focus:border-orange-400 outline-none"
+                  className="w-full bg-[#fdece2] border border-orange-300 rounded-xl px-4 py-3 text-[#1a0800] text-sm focus:border-orange-500 outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className={`w-full bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-400 hover:opacity-95 disabled:opacity-60 text-black font-extrabold py-3.5 rounded-xl shadow-lg flex items-center justify-center text-base ${BTN_EFFECT}`}
+                className={`w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 disabled:opacity-60 text-black font-extrabold py-3.5 rounded-xl shadow-lg flex items-center justify-center text-base ${BTN_EFFECT}`}
               >
                 <Send className="w-5 h-5 mr-2" /> {submitting ? "Sending..." : "Submit Booking Request"}
               </button>
@@ -675,32 +678,32 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="relative z-10 py-16 px-4 max-w-4xl mx-auto border-t border-orange-500/25">
+        <section className="relative z-10 py-16 px-4 max-w-4xl mx-auto border-t border-orange-300/70">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-3">Frequently Asked Questions</h2>
-            <p className="text-amber-200/80">Common questions about booking in Bengaluru.</p>
+            <h2 className="text-3xl font-bold text-[#1a0800] mb-3">Frequently Asked Questions</h2>
+            <p className="text-[#4a1c08]">Common questions about booking in Bengaluru.</p>
           </div>
 
           <div className="space-y-4">
             {FAQS.map((item) => (
-              <div key={item.q} className="bg-[#2b0f04]/90 border border-orange-500/30 rounded-2xl p-6">
-                <h3 className="text-lg font-bold text-orange-300 mb-2">{item.q}</h3>
-                <p className="text-amber-100/90 text-sm leading-relaxed">{item.a}</p>
+              <div key={item.q} className="bg-[#fff8f3] border border-orange-300/80 rounded-2xl p-6 shadow-sm">
+                <h3 className="text-lg font-bold text-[#7c2d12] mb-2">{item.q}</h3>
+                <p className="text-[#4a1c08] text-sm leading-relaxed">{item.a}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="relative z-10 py-12 px-4 max-w-4xl mx-auto border-t border-orange-500/25 text-amber-200/75 text-xs">
-          <h3 className="text-orange-300 font-bold text-sm mb-2">Privacy Policy & Terms of Service</h3>
+        <section className="relative z-10 py-12 px-4 max-w-4xl mx-auto border-t border-orange-300/70 text-[#4a1c08] text-xs">
+          <h3 className="text-[#7c2d12] font-bold text-sm mb-2">Privacy Policy & Terms of Service</h3>
           <p className="leading-relaxed">
             Booking details shared on devimahindipanditpuja.com are used only to coordinate ritual scheduling with Pandit Pradeep Shastri in Bengaluru and are not shared with third parties. Availability depends on muhurat and prior bookings.
           </p>
         </section>
       </main>
 
-      <footer className="relative z-10 bg-[#120400] border-t border-orange-500/30 py-10 px-4 pb-28 text-center">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-amber-200/80">
+      <footer className="relative z-10 bg-[#2b0f04] border-t border-orange-900/40 py-10 px-4 pb-32 text-center text-amber-100">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-sm text-amber-100/85">
           <div className="text-center md:text-left">
             <p className="text-white font-bold text-lg mb-1">Devi Ma Hindi Pandit Puja</p>
             <p>North Indian Hindi Pandit in Bengaluru | Email: {CONTACT_EMAIL}</p>
@@ -713,7 +716,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={item.name}
-                  className={`p-2 rounded-full bg-[#2b0f04] text-amber-300 hover:text-white border border-orange-500/30 ${BTN_EFFECT}`}
+                  className={`p-2 rounded-full bg-[#3d1607] text-amber-200 hover:text-white border border-orange-500/30 ${BTN_EFFECT}`}
                 >
                   <SocialIcon name={item.name} className="w-4 h-4" />
                 </a>
@@ -721,19 +724,22 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="bg-[#2b0f04] border border-orange-500/40 px-6 py-3 rounded-2xl text-amber-200 font-medium shadow-lg">
+          <div className="bg-[#3d1607] border border-orange-500/40 px-6 py-3 rounded-2xl text-amber-100 font-medium shadow-lg">
             <p className="text-white font-bold">Devi Ma Hindi Pandit Puja Services</p>
             <p className="text-xs text-orange-300 mt-0.5">Vedic Rituals in Bengaluru</p>
           </div>
         </div>
       </footer>
 
-      <div className="fixed bottom-3 left-3 right-3 z-50 pointer-events-none">
-        <div className="max-w-xl mx-auto bg-[#1a0800]/95 border border-orange-500/45 rounded-2xl p-2 shadow-[0_12px_35px_rgba(0,0,0,0.75)] backdrop-blur-md grid grid-cols-2 gap-2.5 pointer-events-auto">
+      <div
+        style={{ bottom: "max(12px, env(safe-area-inset-bottom))", zIndex: 9999 }}
+        className="fixed left-3 right-3 pointer-events-none"
+      >
+        <div className="max-w-xl mx-auto bg-[#2b0f04]/95 border border-orange-400/50 rounded-2xl p-2 shadow-[0_14px_35px_rgba(0,0,0,0.45)] backdrop-blur-md grid grid-cols-2 gap-2.5 pointer-events-auto">
           <a
             href={`tel:${PHONE}`}
             aria-label="Call Pandit Pradeep Shastri"
-            className={`flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-400 text-black py-2.5 px-3 rounded-xl shadow ${BTN_EFFECT}`}
+            className={`flex items-center justify-center gap-2.5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-black py-2.5 px-3 rounded-xl shadow ${BTN_EFFECT}`}
           >
             <Phone className="w-5 h-5 shrink-0 stroke-[2.4]" />
             <span className="leading-tight text-left">
